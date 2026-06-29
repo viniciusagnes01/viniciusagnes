@@ -9,6 +9,9 @@
     :root {
       --bg: #030303;
       --bg-soft: #080808;
+      --accent: #46e6ff;
+      --accent-strong: #00baff;
+      --accent-warm: #ff7b4a;
       --panel: rgba(255, 255, 255, .035);
       --panel-strong: rgba(255, 255, 255, .06);
       --line: rgba(245, 245, 242, .15);
@@ -427,11 +430,25 @@
       border-bottom: 1px solid var(--line-soft);
     }
 
+    h1, h2, h3, p, li, span, a, button, .section-copy, .hero-copy, .micro-text, .section-title {
+      overflow-wrap: anywhere;
+    }
+
+    .section-split,
+    .toc-layout,
+    .method-grid,
+    .services-grid,
+    .before-after,
+    .about-layout,
+    .faq-layout {
+      min-width: 0;
+    }
+
     .section-split {
       display: grid;
-      grid-template-columns: 310px 1fr;
-      gap: 64px;
-      align-items: center;
+      grid-template-columns: minmax(0, 330px) minmax(0, 1fr);
+      gap: 56px;
+      align-items: start;
     }
 
     .section-title {
@@ -440,7 +457,7 @@
       font-size: clamp(32px, 4vw, 58px);
       font-weight: 500;
       line-height: 1.18;
-      letter-spacing: .32em;
+      letter-spacing: .24em;
       text-transform: uppercase;
     }
 
@@ -449,6 +466,7 @@
       color: var(--muted);
       font-size: 15px;
       line-height: 1.75;
+      max-width: 64ch;
     }
 
     .diagram-card,
@@ -594,7 +612,7 @@
 
     .toc-layout {
       display: grid;
-      grid-template-columns: 330px 1fr;
+      grid-template-columns: minmax(0, 330px) minmax(0, 1fr);
       gap: 54px;
       align-items: center;
     }
@@ -668,20 +686,20 @@
 
     .method-grid {
       display: grid;
-      grid-template-columns: 330px 1fr;
+      grid-template-columns: minmax(0, 330px) minmax(0, 1fr);
       gap: 54px;
       align-items: end;
     }
 
     .rota-cards {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
       gap: 14px;
       align-items: stretch;
     }
 
     .rota-card {
-      min-height: 276px;
+      min-height: 248px;
       border: 1px solid var(--line-soft);
       background: rgba(255,255,255,.025);
       padding: 26px 24px;
@@ -726,19 +744,19 @@
 
     .services-grid {
       display: grid;
-      grid-template-columns: 330px 1fr;
+      grid-template-columns: minmax(0, 330px) minmax(0, 1fr);
       gap: 54px;
       align-items: end;
     }
 
     .service-cards {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
       gap: 14px;
     }
 
     .service-card {
-      min-height: 240px;
+      min-height: 232px;
       padding: 24px;
       transition: transform .24s var(--ease), border-color .24s var(--ease);
     }
@@ -773,19 +791,21 @@
 
     .before-after {
       display: grid;
-      grid-template-columns: 330px 1fr;
+      grid-template-columns: minmax(0, 330px) minmax(0, 1fr);
       gap: 54px;
       align-items: center;
     }
 
     .comparison {
       display: grid;
-      grid-template-columns: 1fr 54px 1fr;
+      grid-template-columns: minmax(0, 1fr) 54px minmax(0, 1fr);
       min-height: 260px;
+      overflow: hidden;
     }
 
     .comparison-column {
       padding: 28px 34px;
+      min-width: 0;
     }
 
     .comparison h3 {
@@ -830,7 +850,7 @@
 
     .about-layout {
       display: grid;
-      grid-template-columns: 400px 1fr;
+      grid-template-columns: minmax(0, 400px) minmax(0, 1fr);
       gap: 74px;
       align-items: center;
     }
@@ -907,7 +927,7 @@
 
     .faq-layout {
       display: grid;
-      grid-template-columns: 330px 1fr;
+      grid-template-columns: minmax(0, 330px) minmax(0, 1fr);
       gap: 54px;
       align-items: start;
     }
@@ -968,7 +988,7 @@
 
     .cta-box {
       display: grid;
-      grid-template-columns: 1fr minmax(320px, 420px);
+      grid-template-columns: minmax(0, 1fr) minmax(280px, 420px);
       gap: 42px;
       align-items: center;
       padding: 38px 48px;
@@ -999,6 +1019,252 @@
       margin-top: 16px;
       color: var(--muted);
       font-size: 12px;
+    }
+
+    .enterprise-layout,
+    .finance-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 360px) minmax(0, 1fr);
+      gap: 36px;
+      align-items: start;
+    }
+
+    .enterprise-brief {
+      display: grid;
+      gap: 18px;
+    }
+
+    .enterprise-copy {
+      padding-right: 18px;
+    }
+
+    .enterprise-eyebrow {
+      color: var(--quiet);
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .5em;
+      text-transform: uppercase;
+    }
+
+    .enterprise-points {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 24px;
+    }
+
+    .enterprise-point {
+      min-height: 36px;
+      display: inline-flex;
+      align-items: center;
+      padding: 0 14px;
+      border: 1px solid var(--line-soft);
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    .enterprise-stack {
+      display: grid;
+      gap: 18px;
+      min-width: 0;
+    }
+
+    .enterprise-card,
+    .finance-card {
+      padding: 24px;
+      min-width: 0;
+      overflow: hidden;
+      border-radius: 2px;
+    }
+
+    .enterprise-card h3,
+    .finance-card h3 {
+      color: var(--white);
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: .34em;
+      text-transform: uppercase;
+    }
+
+    .briefing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .briefing-item {
+      min-height: 118px;
+      padding: 16px 14px;
+      border: 1px solid var(--line-soft);
+      background: rgba(255,255,255,.02);
+    }
+
+    .briefing-item span {
+      display: block;
+      color: var(--accent);
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .28em;
+      text-transform: uppercase;
+    }
+
+    .briefing-item strong {
+      display: block;
+      margin-top: 12px;
+      color: var(--white);
+      font-size: 13px;
+      line-height: 1.48;
+      font-weight: 600;
+    }
+
+    .cockpit-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 20px;
+      color: var(--muted);
+      font-size: 12px;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+
+    .cockpit-visual {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(250px, .9fr);
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .chart-shell {
+      position: relative;
+      min-height: 280px;
+      border: 1px solid var(--line-soft);
+      background:
+        radial-gradient(circle at top left, rgba(70,230,255,.16), transparent 38%),
+        linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.01));
+      overflow: hidden;
+    }
+
+    .chart-shell svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .chart-bars {
+      position: absolute;
+      inset: 24px 18px 18px;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      align-items: end;
+      gap: 10px;
+    }
+
+    .chart-bar {
+      position: relative;
+      min-height: 100%;
+      display: flex;
+      align-items: end;
+      justify-content: center;
+    }
+
+    .chart-bar .bar {
+      width: 100%;
+      max-width: 74px;
+      min-height: 24px;
+      height: var(--bar-height);
+      border: 1px solid rgba(255,255,255,.12);
+      background: linear-gradient(180deg, rgba(70,230,255,1), rgba(0,186,255,.42));
+      box-shadow: 0 0 18px rgba(70,230,255,.32);
+      border-radius: 2px 2px 0 0;
+      transform-origin: bottom center;
+      animation: barGrow 1.1s var(--ease) both;
+      animation-delay: var(--bar-delay, 0s);
+      transition: transform .28s var(--ease), box-shadow .28s var(--ease);
+    }
+
+    .chart-bar.is-emphasis .bar {
+      background: linear-gradient(180deg, rgba(255,123,74,1), rgba(255,123,74,.4));
+      box-shadow: 0 0 18px rgba(255,123,74,.34);
+    }
+
+    .chart-bar span {
+      position: absolute;
+      left: 50%;
+      bottom: -28px;
+      transform: translateX(-50%);
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .chart-line {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      mix-blend-mode: screen;
+    }
+
+    @keyframes barGrow {
+      from {
+        transform: scaleY(.12);
+        filter: saturate(.8);
+      }
+      to {
+        transform: scaleY(1);
+        filter: saturate(1);
+      }
+    }
+
+    .finance-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .finance-metric {
+      min-height: 148px;
+      padding: 18px 16px;
+      border: 1px solid var(--line-soft);
+      background: rgba(255,255,255,.02);
+    }
+
+    .finance-metric b {
+      display: block;
+      color: var(--accent);
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: .34em;
+      text-transform: uppercase;
+    }
+
+    .finance-metric strong {
+      display: block;
+      margin-top: 10px;
+      color: var(--white);
+      font-family: var(--mono);
+      font-size: 32px;
+      font-weight: 300;
+      line-height: 1;
+      text-shadow: 0 0 20px rgba(70,230,255,.18);
+    }
+
+    .finance-metric p {
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.6;
     }
 
     .footer {
@@ -1113,6 +1379,8 @@
       .toc-layout,
       .method-grid,
       .services-grid,
+      .enterprise-layout,
+      .finance-layout,
       .before-after,
       .about-layout,
       .faq-layout {
@@ -1130,6 +1398,19 @@
       .service-cards,
       .rota-cards {
         grid-template-columns: repeat(2, 1fr);
+      }
+
+      .briefing-grid,
+      .finance-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .cockpit-visual {
+        grid-template-columns: 1fr;
+      }
+
+      .chart-shell {
+        min-height: 250px;
       }
     }
 
@@ -1150,12 +1431,16 @@
       }
 
       .hero h1 {
-        font-size: 42px;
-        letter-spacing: .22em;
+        font-size: 34px;
+        letter-spacing: .16em;
       }
 
       .hero-copy {
         font-size: 12px;
+      }
+
+      .hero-copy + .hero-copy {
+        margin-top: 12px;
       }
 
       .hero-portrait {
@@ -1197,8 +1482,23 @@
 
       .section-title,
       .about-copy h2 {
-        font-size: 30px;
-        letter-spacing: .22em;
+        font-size: 26px;
+        letter-spacing: .18em;
+      }
+
+      .enterprise-copy .section-title {
+        font-size: 24px;
+        letter-spacing: .14em;
+        line-height: 1.22;
+      }
+
+      .enterprise-copy {
+        padding-right: 0;
+      }
+
+      .enterprise-card,
+      .finance-card {
+        padding: 20px;
       }
 
       .diagram-card {
@@ -1226,6 +1526,37 @@
       .toc-step {
         min-width: 104px;
         font-size: 9px;
+      }
+
+      .briefing-grid,
+      .finance-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .cockpit-head {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .cockpit-visual {
+        gap: 14px;
+      }
+
+      .chart-shell {
+        min-height: 220px;
+      }
+
+      .chart-bars {
+        inset: 18px 12px 16px;
+        gap: 8px;
+      }
+
+      .chart-bar span {
+        font-size: 9px;
+      }
+
+      .finance-metric strong {
+        font-size: 26px;
       }
 
       .service-cards,
@@ -1298,7 +1629,8 @@
         <div class="hero-copy-block reveal">
           <div class="pretitle">Agnes GrowthOps</div>
           <h1>Vinicius<br />Agnes</h1>
-          <p class="hero-copy">Eu alinho marketing, CRM, automação e vendas para remover restrições e acelerar receita.</p>
+          <p class="hero-copy">Eu encontro o gargalo que trava sua receita. E construo o sistema para remover.</p>
+          <p class="hero-copy" style="margin-top: 14px; max-width: 48ch;">Agnes GrowthOps e a operação de Vinicius Agnes para empresas que geram leads, mas ainda não enxergam com clareza onde marketing, CRM, comercial, dados e automação quebram o crescimento.</p>
           <div class="micro-text" style="margin-top: 24px;">Diagnóstico • Sistema • Execução</div>
           <div class="hero-actions">
             <a class="outline-button magnetic" href="https://wa.me/554599769041?text=Vini%2C%20quero%20solicitar%20um%20diagn%C3%B3stico%20de%20restri%C3%A7%C3%A3o%20de%20receita." target="_blank" rel="noopener">Solicitar diagnóstico <span>→</span></a>
@@ -1319,6 +1651,75 @@
           </div>
           <div class="cross one"></div>
           <div class="cross two"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="enterprise">
+      <div class="container enterprise-layout">
+        <div class="enterprise-copy reveal">
+          <div class="enterprise-eyebrow">Enterprise conversation</div>
+          <h2 class="section-title" style="margin-top:18px;">A conversa certa não é sobre ferramenta. É sobre onde o dinheiro para no sistema.</h2>
+          <p class="section-copy">O processo Enterprise comeca com uma leitura executiva: ICP, oferta, canais, CRM, time comercial, ciclo de venda, margem, dados e capacidade operacional. Depois disso, a pagina vira uma ponte direta para diagnóstico, não um cartão de visita bonito.</p>
+          <div class="enterprise-points">
+            <div class="enterprise-point">ICP</div>
+            <div class="enterprise-point">Oferta</div>
+            <div class="enterprise-point">Canais</div>
+            <div class="enterprise-point">CRM</div>
+            <div class="enterprise-point">Time comercial</div>
+            <div class="enterprise-point">Margem</div>
+          </div>
+        </div>
+
+        <div class="enterprise-stack">
+          <article class="enterprise-card reveal">
+            <h3>Briefing de diagnóstico</h3>
+            <div class="briefing-grid">
+              <div class="briefing-item"><span>Empresa</span><strong>Nome, segmento e momento comercial</strong></div>
+              <div class="briefing-item"><span>Volume</span><strong>Leads por mês, canais e origem</strong></div>
+              <div class="briefing-item"><span>CRM</span><strong>Ferramenta, etapas, campos e confiança dos dados</strong></div>
+              <div class="briefing-item"><span>Comercial</span><strong>SLA, follow-up, vendedores e ciclo de venda</strong></div>
+              <div class="briefing-item"><span>Financeiro</span><strong>Ticket, margem, faturamento real e pipeline</strong></div>
+              <div class="briefing-item"><span>Restrição</span><strong>Hipótese do gargalo que limita receita hoje</strong></div>
+            </div>
+          </article>
+
+          <article class="enterprise-card reveal">
+            <div class="cockpit-head">
+              <span>Revenue Constraint Engine</span>
+              <span>Abrir cockpit</span>
+            </div>
+            <div class="cockpit-visual">
+              <div class="chart-shell">
+                <svg class="chart-line" viewBox="0 0 800 320" preserveAspectRatio="none" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="chartGlow" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#46e6ff" stop-opacity=".96" />
+                      <stop offset="100%" stop-color="#ff7b4a" stop-opacity=".88" />
+                    </linearGradient>
+                  </defs>
+                  <path d="M70 248 C140 222, 178 210, 230 198 S344 166, 400 150 S520 126, 588 104 S678 86, 736 72" fill="none" stroke="url(#chartGlow)" stroke-width="4" stroke-linecap="round" />
+                  <path d="M70 248 C140 222, 178 210, 230 198 S344 166, 400 150 S520 126, 588 104 S678 86, 736 72" fill="none" stroke="rgba(70,230,255,.16)" stroke-width="16" stroke-linecap="round" />
+                </svg>
+                <div class="chart-bars">
+                  <div class="chart-bar" style="--bar-height: 34%; --bar-delay: .05s;"><div class="bar"></div><span>Lead</span></div>
+                  <div class="chart-bar" style="--bar-height: 48%; --bar-delay: .12s;"><div class="bar"></div><span>MQL</span></div>
+                  <div class="chart-bar is-emphasis" style="--bar-height: 72%; --bar-delay: .18s;"><div class="bar"></div><span>SQL</span></div>
+                  <div class="chart-bar" style="--bar-height: 84%; --bar-delay: .25s;"><div class="bar"></div><span>Proposta</span></div>
+                  <div class="chart-bar" style="--bar-height: 94%; --bar-delay: .32s;"><div class="bar"></div><span>Venda</span></div>
+                </div>
+              </div>
+              <div class="enterprise-card" style="padding: 18px;">
+                <h3 style="margin-bottom: 18px;">Cockpit da restrição</h3>
+                <div class="enterprise-brief">
+                  <div class="briefing-item"><span>Lead</span><strong>Entrada</strong></div>
+                  <div class="briefing-item"><span>MQL</span><strong>Fit + interesse</strong></div>
+                  <div class="briefing-item"><span>Restrição</span><strong>Etapa crítica</strong></div>
+                  <div class="briefing-item"><span>SQL</span><strong>Venda aceita</strong></div>
+                </div>
+              </div>
+            </div>
+          </article>
         </div>
       </div>
     </section>
@@ -1425,6 +1826,25 @@
             <h3>Dashboards & Inteligência</h3>
             <p>Visão clara do que importa. Dados conectados para decisões rápidas e precisas.</p>
           </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="financeiro">
+      <div class="container finance-layout">
+        <div class="reveal">
+          <div class="section-kicker">Camada de impacto financeiro</div>
+          <h2 class="section-title" style="margin-top:18px;">Não existe autoridade em inventar faturamento.</h2>
+          <p class="section-copy">A estrutura fica pronta para plugar receita real, margem, LTV, ROAS, ticket, pipeline e conversão por etapa quando os dados estiverem validados.</p>
+        </div>
+        <div class="finance-card reveal">
+          <h3>Leitura executiva</h3>
+          <div class="finance-grid">
+            <div class="finance-metric"><b>Receita</b><strong>R$</strong><p>Fonte real integrada ao CRM, ERP, planilha ou BI.</p></div>
+            <div class="finance-metric"><b>Pipeline</b><strong>74%</strong><p>Etapa crítica onde dinheiro acumula e não avança.</p></div>
+            <div class="finance-metric"><b>Margem</b><strong>18%</strong><p>Prioriza ação que muda lucro, não vaidade.</p></div>
+            <div class="finance-metric"><b>Forecast</b><strong>3 cen.</strong><p>Cenário pessimista, realista e otimista.</p></div>
+          </div>
         </div>
       </div>
     </section>
