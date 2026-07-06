@@ -264,6 +264,11 @@
       text-transform: uppercase;
     }
 
+    .hero-pretitle {
+      color: var(--accent-strong);
+      letter-spacing: .38em;
+    }
+
     .hero h1 {
       margin-top: 36px;
       color: var(--white);
@@ -273,6 +278,7 @@
       line-height: 1.08;
       letter-spacing: .34em;
       text-transform: uppercase;
+      white-space: nowrap;
     }
 
     .hero-copy {
@@ -291,6 +297,15 @@
       flex-wrap: wrap;
       gap: 14px;
       margin-top: 34px;
+    }
+
+    .hero-signature {
+      width: min(300px, 72%);
+      margin-top: 16px;
+      display: block;
+      filter: drop-shadow(0 0 10px rgba(255,255,255,.12));
+      pointer-events: none;
+      user-select: none;
     }
 
     .hero-portrait {
@@ -1432,7 +1447,8 @@
 
       .hero h1 {
         font-size: 34px;
-        letter-spacing: .16em;
+        letter-spacing: .14em;
+        white-space: normal;
       }
 
       .hero-copy {
@@ -1441,6 +1457,11 @@
 
       .hero-copy + .hero-copy {
         margin-top: 12px;
+      }
+
+      .hero-signature {
+        width: min(220px, 64%);
+        margin-top: 14px;
       }
 
       .hero-portrait {
@@ -1627,10 +1648,11 @@
     <section class="hero" id="inicio">
       <div class="container hero-grid">
         <div class="hero-copy-block reveal">
-          <div class="pretitle">Agnes GrowthOps</div>
-          <h1>Vinicius<br />Agnes</h1>
+          <div class="pretitle hero-pretitle">growthops</div>
+          <h1>Vinicius Agnes</h1>
           <p class="hero-copy">Eu encontro o gargalo que trava sua receita. E construo o sistema para remover.</p>
           <p class="hero-copy" style="margin-top: 14px; max-width: 48ch;">Agnes GrowthOps e a operação de Vinicius Agnes para empresas que geram leads, mas ainda não enxergam com clareza onde marketing, CRM, comercial, dados e automação quebram o crescimento.</p>
+          <img class="hero-signature" src="assets/signature-transparent.png" alt="Assinatura de Vinicius Agnes" />
           <div class="micro-text" style="margin-top: 24px;">Diagnóstico • Sistema • Execução</div>
           <div class="hero-actions">
             <a class="outline-button magnetic" href="https://wa.me/554599769041?text=Vini%2C%20quero%20solicitar%20um%20diagn%C3%B3stico%20de%20restri%C3%A7%C3%A3o%20de%20receita." target="_blank" rel="noopener">Solicitar diagnóstico <span>→</span></a>
